@@ -18,7 +18,7 @@ Each movement is a journal whose lines must sum to zero. An ASP.NET Core API, JW
 
 A merchant fee and a journal entry are different facts. One shared database would hide that.
 
-Billing owns FeeCharge (requested, posted, rejected). The ledger owns JournalEntry (lines must sum to zero, one currency, and the line currency must match the account). The two hosts do not share a database or a domain project. The contract is HTTP POST /api/journals. Billing does not reference Ledger.Domain. A euro fee against euro accounts is posted and keeps a journal id. A dollar fee against those accounts is rejected and keeps no journal id. If the ledger does not answer, the fee stays requested. The talk track is [docs/presentation.md](https://github.com/alibiglari/payment-contexts/blob/main/docs/presentation.md).
+Billing and the ledger are two hosts and two stores. Billing does not share the ledger's domain model. It calls the ledger over HTTP and records a rejection only when the ledger rejects. If the ledger does not answer, the fee stays requested.
 
 ### [retrieval-eval](https://github.com/alibiglari/retrieval-eval)
 
