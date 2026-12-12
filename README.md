@@ -26,6 +26,12 @@ One printed answer does not show that a search change is an improvement.
 
 A fixed set of questions, each with the document ids that count as relevant, scores a keyword baseline with precision at 3. The repo does not call a hosted model.
 
+### [hold-service](https://github.com/alibiglari/hold-service)
+
+Two clerks can both take the last unit if one request only checks the quantity and a later request writes the hold. A retry can insert a second hold.
+
+The hold and the stock decrement commit in one database transaction. Redis caches the finished hold and is not the counter. A clerk token can place a hold. A reader token can read it and cannot place one.
+
 ## How to read these
 
 Start with the README. Then the tests. Then `docs/adr` if the repo has one.
